@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    tools:context=".MainActivity">
+
+    <!-- FULL-SCREEN CAMERA PREVIEW — OpenGlView required by RootEncoder -->
+    <com.pedro.library.view.OpenGlView
+        android:id="@+id/openGlView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- TOP OVERLAY — Logo + Status + Settings -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="12dp"
+        android:background="@drawable/gradient_top">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:text="GOAT LIVE"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"
+                android:textColor="@color/text_primary"
+                android:fontFamily="sans-serif-condensed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/tvResolution"
+                android:text="720p"
+                android:textSize="11sp"
+                android:textColor="@color/text_secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="720p" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/livePill"
+            android:text="● LIVE"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="@color/bg_dark"
+            android:background="@drawable/bg_live_pill"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginEnd="12dp" />
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_menu_manage"
+            android:tint="@color/text_primary"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="Settings" />
+    </LinearLayout>
+
+    <!-- STATUS BAR -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginTop="90dp"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:text="● OFFLINE"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/status_offline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp" />
+
+        <TextView
+            android:id="@+id/tvLiveTimer"
+            android:text=""
+            android:textSize="13sp"
+            android:textColor="@color/text_primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:text="00:12:34" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvBitrate"
+            android:text=""
+            android:textSize="12sp"
+            android:textColor="@color/accent_green"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="2048 kbps" />
+    </LinearLayout>
+
+    <!-- BOTTOM OVERLAY — Flip Camera + GO LIVE -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="40dp"
+        android:paddingTop="20dp"
+        android:background="@drawable/gradient_bottom">
+
+        <ImageButton
+            android:id="@+id/btnFlipCamera"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@android:drawable/ic_menu_camera"
+            android:tint="@color/text_primary"
+            android:background="@drawable/bg_icon_button_large"
+            android:contentDescription="Flip Camera"
+            android:layout_marginEnd="20dp" />
+
+        <Button
+            android:id="@+id/btnGoLive"
+            android:text="GO LIVE"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/bg_dark"
+            android:letterSpacing="0.08"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_live_button"
+            android:stateListAnimator="@null" />
+
+        <View
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="20dp" />
+    </LinearLayout>
+
+</FrameLayout>

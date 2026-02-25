@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── Backgrounds ── -->
+    <color name="bg_dark">#0A0E1A</color>
+    <color name="bg_surface">#131929</color>
+    <color name="bg_card">#1A2035</color>
+    <color name="divider">#1F2D45</color>
+
+    <!-- ── Accent ── -->
+    <color name="accent_green">#00FF87</color>       <!-- GO LIVE button -->
+    <color name="accent_green_dark">#00CC6A</color>
+
+    <!-- ── Status colors ── -->
+    <color name="status_live">#00FF87</color>
+    <color name="status_connecting">#FFB800</color>
+    <color name="status_offline">#4A5568</color>
+    <color name="status_error">#FF3B30</color>
+
+    <!-- ── Text ── -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#8A9BB0</color>
+    <color name="text_hint">#4A5568</color>
+
+    <!-- ── Required by Material / AppCompat ── -->
+    <color name="purple_200">#00FF87</color>
+    <color name="purple_500">#00CC6A</color>
+    <color name="purple_700">#009950</color>
+    <color name="teal_200">#00FF87</color>
+    <color name="teal_700">#00CC6A</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Goat Live</string>
+    <string name="go_live">GO LIVE</string>
+    <string name="stop_stream">STOP</string>
+    <string name="connecting">CONNECTING…</string>
+    <string name="settings">Settings</string>
+    <string name="flip_camera">Flip Camera</string>
+    <string name="rtmp_url_hint">rtmp://194.233.74.161/live</string>
+    <string name="stream_key_hint">e.g. ZD.SHUVO</string>
+</resources>

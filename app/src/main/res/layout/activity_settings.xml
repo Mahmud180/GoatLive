@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    tools:context=".SettingsActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- ════════════════════════════════════
+             SECTION: STREAM URL
+             ════════════════════════════════════ -->
+        <TextView
+            android:text="YOUR STREAM URL"
+            style="@style/SectionLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:text="Paste the full link you received from the tournament organizer."
+            android:textSize="12sp"
+            android:textColor="@color/text_secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Single URL input — player pastes the full link here -->
+        <EditText
+            android:id="@+id/etStreamUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="rtmp://194.233.74.161/live/YOUR_NAME"
+            android:inputType="textUri"
+            android:textSize="13sp"
+            android:singleLine="true"
+            style="@style/InputField"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Live validation hint below the field -->
+        <TextView
+            android:id="@+id/tvUrlHint"
+            android:text=""
+            android:textSize="12sp"
+            android:textColor="@color/accent_green"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            tools:text="✓ Stream key: ZD.SHUVO" />
+
+        <!-- Example card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_info_card"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:layout_marginBottom="28dp">
+
+            <TextView
+                android:text="Example URL:"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:text="rtmp://194.233.74.161/live/ZD.SHUVO"
+                android:textSize="12sp"
+                android:textColor="@color/accent_green"
+                android:fontFamily="monospace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:text="The part after the last / is your personal stream key.\nOnly you should use this link — do not share it."
+                android:textSize="11sp"
+                android:textColor="@color/text_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ════════════════════════════════════
+             SECTION: RESOLUTION
+             ════════════════════════════════════ -->
+        <TextView
+            android:text="RESOLUTION"
+            style="@style/SectionLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:text="All resolutions are 16:9. Use 720p unless told otherwise."
+            android:textSize="11sp"
+            android:textColor="@color/text_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp" />
+
+        <RadioGroup
+            android:id="@+id/rgResolution"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="24dp">
+
+            <RadioButton
+                android:id="@+id/rb480p"
+                android:text="480p — 854×480  (slow internet / mobile data)"
+                style="@style/OptionRadio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <RadioButton
+                android:id="@+id/rb720p"
+                android:text="720p — 1280×720  ★ Recommended"
+                style="@style/OptionRadio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <RadioButton
+                android:id="@+id/rb1080p"
+                android:text="1080p — 1920×1080  (fast internet only)"
+                style="@style/OptionRadio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </RadioGroup>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ════════════════════════════════════
+             SECTION: NETWORK QUALITY
+             ════════════════════════════════════ -->
+        <TextView
+            android:text="NETWORK QUALITY"
+            style="@style/SectionLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:text="Sets the bitrate automatically. Pick based on your upload speed."
+            android:textSize="11sp"
+            android:textColor="@color/text_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp" />
+
+        <RadioGroup
+            android:id="@+id/rgNetwork"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="14dp">
+
+            <RadioButton
+                android:id="@+id/rbNetWeak"
+                android:text="Weak — under 3 Mbps  (crowded wifi, mobile data)"
+                style="@style/OptionRadio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <RadioButton
+                android:id="@+id/rbNetNormal"
+                android:text="Normal — 3–8 Mbps  ★ Most players"
+                style="@style/OptionRadio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <RadioButton
+                android:id="@+id/rbNetGood"
+                android:text="Good — 8+ Mbps  (home wifi, 5G)"
+                style="@style/OptionRadio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </RadioGroup>
+
+        <!-- Bitrate summary card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_info_card"
+            android:padding="14dp"
+            android:layout_marginBottom="28dp">
+
+            <TextView
+                android:id="@+id/tvBitrateInfo"
+                android:text="720p (1280×720) · Normal network → 2000 kbps"
+                android:textSize="13sp"
+                android:textColor="@color/accent_green"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- ════════════════════════════════════
+             SAVE BUTTON
+             ════════════════════════════════════ -->
+        <Button
+            android:id="@+id/btnSave"
+            android:text="SAVE SETTINGS"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/bg_dark"
+            android:letterSpacing="0.08"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_live_button"
+            android:stateListAnimator="@null"
+            android:layout_marginBottom="32dp" />
+
+        <TextView
+            android:text="GOAT Live  ·  Developed by Mahmud Hasan Shawon"
+            android:textSize="10sp"
+            android:textColor="@color/text_hint"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
+
+    </LinearLayout>
+</ScrollView>
